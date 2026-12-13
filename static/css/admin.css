@@ -1,0 +1,18 @@
+/* Roomier text boxes for headline fields. */
+#id_title, #id_subtitle, #id_image_caption {
+  width: 100%;
+  max-width: 960px;
+  box-sizing: border-box;
+}
+#id_title { font-size: 1.15rem; padding: 8px 10px; }
+
+/* Let the post editor use the full width of the admin form. */
+.form-row .summernote-div {
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: 960px;
+}
+.form-row .summernote-div iframe:not(.note-fullscreen) {
+  width: 100%;
+  min-height: 560px;
+}

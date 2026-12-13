@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+{% if featured %}
+  <article class="hero">
+    <a class="hero__media" href="{{ featured.get_absolute_url }}" tabindex="-1" aria-hidden="true">
+      {% if featured.image %}
+        <img src="{{ featured.image.url }}" alt="" fetchpriority="high">
+      {% else %}
+        <span class="placeholder placeholder--hero"><img src="{% static 'img/avatar.png' %}" alt=""></span>
+      {% endif %}
+    </a>
+    <div class="hero__body">
+      <p class="hero__kicker">
+        <span class="chip chip--solid">Latest</span>
+        {% if featured.category %}<a class="chip" href="{{ featured.category.get_absolute_url }}">{{ featured.category.name }}</a>{% endif %}
+      </p>
+      <h1 class="hero__title"><a href="{{ featured.get_absolute_url }}">{{ featured.title }}</a></h1>
+      <p class="hero__excerpt">{{ featured.excerpt }}</p>
+      <p class="meta meta--light">
+        {% if featured.author %}By {{ featured.author.get_full_name|default:featured.author.get_username }} · {% endif %}
+        <time datetime="{{ featured.published_at|date:'c' }}">{{ featured.published_at|date:"F j, Y" }}</time>
+        · {{ featured.reading_minutes }} min read
+      </p>
+    </div>
+  </article>
+{% endif %}
+
+{% if page.object_list %}
+  <section aria-labelledby="more-heading">
+    <h2 class="section-title" id="more-heading">{% if featured %}More from the dugout{% else %}Older posts{% endif %}</h2>
+    <div class="grid">
+      {% for post in page.object_list %}{% include "blog/_card.html" %}{% endfor %}
+    </div>
+    {% include "blog/_pagination.html" %}
+  </section>
+{% elif not featured %}
+  <div class="empty">
+    <img src="{% static 'img/logo-full.jpg' %}" alt="Trident Time logo" width="240">
+    <h1>Batter up!</h1>
+    <p>No posts yet. {% if user.is_staff %}<a href="{% url 'admin:blog_post_add' %}">Write the first one →</a>{% else %}Check back soon.{% endif %}</p>
+  </div>
+{% endif %}
+{% endblock %}

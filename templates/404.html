@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Not found · {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<div class="empty">
+  <img src="{% static 'img/avatar.png' %}" alt="" width="160">
+  <h1>Swing and a miss.</h1>
+  <p>That page isn't here. <a href="{% url 'blog:home' %}">Back to the latest posts →</a></p>
+</div>
+{% endblock %}

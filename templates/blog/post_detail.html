@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}{{ post.title }} · {{ SITE_NAME }}{% endblock %}
+{% block description %}{{ post.excerpt }}{% endblock %}
+{% block meta %}
+  <meta property="og:site_name" content="{{ SITE_NAME }}">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="{{ post.title }}">
+  <meta property="og:description" content="{{ post.excerpt }}">
+  {% if post.image %}<meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{{ post.image.url }}">
+  <meta name="twitter:card" content="summary_large_image">{% endif %}
+{% endblock %}
+
+{% block content %}
+<article class="post">
+  {% if is_preview %}
+    <p class="preview-banner">Preview: only staff can see this post until it's published.
+      <a href="{% url 'admin:blog_post_change' post.pk %}">Edit</a></p>
+  {% endif %}
+
+  <header class="post__header">
+    {% if post.category %}<a class="chip" href="{{ post.category.get_absolute_url }}">{{ post.category.name }}</a>{% endif %}
+    <h1 class="post__title">{{ post.title }}</h1>
+    {% if post.subtitle %}<p class="post__subtitle">{{ post.subtitle }}</p>{% endif %}
+    <p class="meta">
+      {% if post.author %}By {{ post.author.get_full_name|default:post.author.get_username }} · {% endif %}
+      <time datetime="{{ post.published_at|date:'c' }}">{{ post.published_at|date:"F j, Y" }}</time>
+      · {{ post.reading_minutes }} min read
+      {% if user.is_staff %} · <a href="{% url 'admin:blog_post_change' post.pk %}">Edit</a>{% endif %}
+    </p>
+  </header>
+
+  {% if post.image %}
+    <figure class="post__hero">
+      <img src="{{ post.image.url }}" alt="{{ post.image_caption|default:post.title }}">
+      {% if post.image_caption %}<figcaption>{{ post.image_caption }}</figcaption>{% endif %}
+    </figure>
+  {% endif %}
+
+  <div class="prose">
+    {{ post.body|safe }}
+  </div>
+</article>
+
+{% if related %}
+  <section class="related" aria-labelledby="related-heading">
+    <h2 class="section-title" id="related-heading">Keep reading</h2>
+    <div class="grid">
+      {% for post in related %}{% include "blog/_card.html" %}{% endfor %}
+    </div>
+  </section>
+{% endif %}
+{% endblock %}

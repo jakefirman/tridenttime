@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}{{ heading }} · {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+<h1 class="page-title">{{ heading }}</h1>
+{% if page.object_list %}
+  <div class="grid">
+    {% for post in page.object_list %}{% include "blog/_card.html" %}{% endfor %}
+  </div>
+  {% include "blog/_pagination.html" %}
+{% else %}
+  <p class="empty-text">{% if query %}No posts matched that search.{% else %}Nothing here yet.{% endif %}</p>
+{% endif %}
+{% endblock %}
